@@ -1,0 +1,11 @@
+@model ProductViewModel
+@{
+    ViewData["Title"] = "Nuevo producto";
+}
+
+<section class="col-lg-8 col-xl-7">
+    <h1 class="h3 mb-3">Nuevo producto</h1>
+    <form asp-action="Create" id="product-form" class="card card-body p-4 shadow-sm" method="post" novalidate>
+        <partial name="_ProductFields" model="Model" />
+    </form>
+</section>

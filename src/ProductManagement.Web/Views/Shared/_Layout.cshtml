@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] | ProductManagement</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body class="bg-light">
+    <header class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-semibold" asp-controller="Product" asp-action="Index">ProductManagement</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <form asp-controller="Auth" asp-action="Logout" method="post">
+                    <button class="btn btn-sm btn-outline-light" id="btn-logout" type="submit">Cerrar sesión</button>
+                </form>
+            }
+        </div>
+    </header>
+    <main class="container py-4 py-md-5">
+        @RenderBody()
+    </main>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

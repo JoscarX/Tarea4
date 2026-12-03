@@ -1,0 +1,13 @@
+@model ProductViewModel
+@{
+    ViewData["Title"] = "Editar producto";
+    var productId = ViewContext.RouteData.Values["id"];
+}
+
+<section class="col-lg-8 col-xl-7">
+    <h1 class="h3 mb-3">Editar producto</h1>
+    <form asp-action="Edit" asp-route-id="@productId" id="product-form" class="card card-body p-4 shadow-sm"
+          method="post" novalidate>
+        <partial name="_ProductFields" model="Model" />
+    </form>
+</section>
