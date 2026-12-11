@@ -21,10 +21,4 @@ Para ejecutar todas las pruebas desde una terminal en la raíz:
 dotnet test
 ```
 
-- [Guía de ejecución y demostración](docs/ExecutionGuide.md)
-- [Versión original y su verificación](docs/Baseline.md)
-- [Notas de la versión 2.0](docs/ReleaseNotes.md)
-- [Casos de prueba](docs/TestCases.md)
-- [Resultados manuales](docs/ManualTestResults.md)
-- [Matriz de trazabilidad](docs/TraceabilityMatrix.md)
 - [Reportes 1.0](TestResults/v1.0.0/) y [reportes 2.0](TestResults/v2.0.0/)
