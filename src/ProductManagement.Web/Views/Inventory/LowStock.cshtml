@@ -25,7 +25,7 @@ else
                         <td>@product.Category</td>
                         <td data-testid="low-stock-units" class="text-end">@product.Stock</td>
                         <td data-testid="low-stock-minimum" class="text-end">@product.MinimumStock</td>
-                        <td><span data-testid="low-stock-status" class="badge @(product.IsOutOfStock ? "text-bg-danger" : "text-bg-warning")">
+                        <td><span data-testid="low-stock-status" class="badge @(product.IsOutOfStock ? "bg-danger text-white" : "bg-warning text-dark")">
                             @(product.IsOutOfStock ? "Agotado" : "Bajo stock")
                         </span></td>
                         <td><a asp-action="Entry" asp-route-productId="@product.Id" class="btn btn-sm btn-outline-primary">Registrar entrada</a></td>
