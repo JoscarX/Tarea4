@@ -10,7 +10,7 @@ public class UpdateProductTests : BaseTest
     public void CP10_ValidChanges_AreSaved()
     {
         var page = SignIn();
-        var updated = new ProductInput("Monitor Samsung actualizado", "Monitor con base regulable.", 13500.5m, 8);
+        var updated = new ProductInput("Monitor Samsung actualizado", "Monitor con base regulable.", 13500.5m, TestData.OriginalMonitor.Stock);
         page.OpenEdit(1);
         var initialValues = page.ReadForm();
 

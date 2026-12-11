@@ -1,0 +1,12 @@
+@model CategoryViewModel
+@{
+    ViewData["Title"] = "Nueva categoría";
+}
+
+<section class="col-lg-8 col-xl-7">
+    <h1 class="h3 mb-3">Nueva categoría</h1>
+    <partial name="_CatalogNotice" />
+    <form id="category-form" class="card card-body p-4 shadow-sm" asp-action="Create" method="post" novalidate>
+        <partial name="_CategoryFields" model="Model" />
+    </form>
+</section>

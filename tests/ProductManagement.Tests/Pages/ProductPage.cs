@@ -1,5 +1,6 @@
 using System.Globalization;
 using OpenQA.Selenium;
+using OpenQA.Selenium.Support.UI;
 using ProductManagement.Tests.Helpers;
 
 namespace ProductManagement.Tests.Pages;
@@ -39,7 +40,20 @@ internal sealed class ProductPage(IWebDriver driver) : BrowserPage(driver)
     public void OpenCreate()
     {
         Visible(By.Id("btn-new-product")).Click();
+        new SelectElement(Visible(By.Id("product-category"))).SelectByText("General");
         Visible(By.Id("product-form"));
+    }
+
+    public string[] CategoryOptions => new SelectElement(Visible(By.Id("product-category"))).Options
+        .Select(option => option.Text).ToArray();
+
+    public void ChooseCategory(string name) =>
+        new SelectElement(Visible(By.Id("product-category"))).SelectByText(name);
+
+    public string ReadCategory(string name)
+    {
+        WaitForListing();
+        return Cell(Driver.FindElements(RowLocator).Single(row => Cell(row, "name") == name), "category");
     }
 
     public void OpenEdit(int id)
@@ -53,7 +67,10 @@ internal sealed class ProductPage(IWebDriver driver) : BrowserPage(driver)
         Fill("product-name", product.Name);
         Fill("product-description", product.Description);
         Fill("product-price", product.Price.ToString(CultureInfo.InvariantCulture));
-        Fill("product-stock", product.Stock.ToString(CultureInfo.InvariantCulture));
+        if (Visible(By.Id("product-stock")).GetDomAttribute("readonly") is null)
+        {
+            Fill("product-stock", product.Stock.ToString(CultureInfo.InvariantCulture));
+        }
     }
 
     public void Save()
@@ -127,4 +144,7 @@ internal sealed class ProductPage(IWebDriver driver) : BrowserPage(driver)
 
     private static string Cell(IWebElement row, string field) =>
         row.FindElement(By.CssSelector($"[data-testid='product-{field}']")).Text;
+
+    public void SetMinimumStock(int minimum) =>
+        Fill("product-minimum", minimum.ToString(CultureInfo.InvariantCulture));
 }

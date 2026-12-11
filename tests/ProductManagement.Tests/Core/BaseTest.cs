@@ -1,8 +1,8 @@
+using System.Reflection;
 using AventStack.ExtentReports;
 using NUnit.Framework;
 using NUnit.Framework.Interfaces;
 using OpenQA.Selenium;
-using ProductManagement.Tests.Configuration;
 using ProductManagement.Tests.Helpers;
 using ProductManagement.Tests.Pages;
 
@@ -18,18 +18,23 @@ public abstract class BaseTest
 
 
 
+    protected virtual bool UseBrowser => true;
+
     [SetUp]
     public async Task SetUpScenario()
     {
-        _scenario = TestData.GetScenario(TestContext.CurrentContext.Test.Name);
+        var name = TestContext.CurrentContext.Test.MethodName!;
+        _scenario = GetType().GetMethod(name)?.GetCustomAttribute<ScenarioCaseAttribute>()?.Describe(name)
+            ?? TestData.GetScenario(name);
         _report = ReportManager.StartScenario(_scenario);
 
         var dataset = TestContext.CurrentContext.Test.Properties.Get("Dataset") as string ?? "Seeded";
-        using var client = new HttpClient { BaseAddress = TestSettings.BaseUrl, Timeout = TimeSpan.FromSeconds(15) };
-        using var response = await client.PostAsync($"/testing/products/reset?dataset={dataset}", null);
-        response.EnsureSuccessStatusCode();
+        await TestLifecycle.Database.ResetAsync(dataset);
 
-        _driver = DriverFactory.Create();
+        if (UseBrowser)
+        {
+            _driver = DriverFactory.Create();
+        }
     }
 
     [TearDown]

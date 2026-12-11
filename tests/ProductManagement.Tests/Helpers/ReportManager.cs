@@ -21,12 +21,13 @@ internal static class ReportManager
         Directory.CreateDirectory(TestSettings.ResultsDirectory);
 
         var spark = new ExtentSparkReporter(Path.Combine(TestSettings.ResultsDirectory, "Report.html"));
-        spark.Config.DocumentTitle = "ProductManagement | Resultados de Selenium";
+        spark.Config.DocumentTitle = "ProductManagement | Resultados de pruebas";
         spark.Config.ReportName = "ProductManagement";
 
         _report = new ExtentReports();
         _report.AttachReporter(spark);
         _report.AddSystemInfo("Proyecto", "ProductManagement");
+        _report.AddSystemInfo("Versión", "v2.0.0");
         _report.AddSystemInfo("Fecha de ejecución", DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss zzz"));
         _passed = _failed = _skipped = 0;
         Duration.Restart();

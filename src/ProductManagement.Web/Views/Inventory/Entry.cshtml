@@ -1,0 +1,22 @@
+@model InventoryEntryViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Entrada de inventario";
+}
+
+<section class="col-lg-8 col-xl-7">
+    <h1 class="h3 mb-3">Entrada de inventario</h1>
+    <partial name="_MovementNotice" />
+    <form id="inventory-form" asp-action="Entry" method="post" novalidate class="card card-body p-4 shadow-sm">
+        <partial name="_MovementFields" model="Model" />
+        <div class="mb-3">
+            <label asp-for="SupplierId" for="inventory-supplier" class="form-label"></label>
+            <select asp-for="SupplierId" asp-items="@(ViewData["Suppliers"] as List<SelectListItem>)"
+                    id="inventory-supplier" class="form-select">
+                <option value="">Selecciona un proveedor</option>
+            </select>
+            <span asp-validation-for="SupplierId" id="inventory-supplier-error" class="text-danger"></span>
+        </div>
+        <div><button id="inventory-submit-button" type="submit" class="btn btn-primary">Registrar entrada</button></div>
+    </form>
+</section>

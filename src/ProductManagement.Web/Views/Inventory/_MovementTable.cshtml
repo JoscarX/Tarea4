@@ -1,0 +1,31 @@
+@model IReadOnlyList<ProductManagement.Web.Models.InventoryMovement>
+@using ProductManagement.Web.Models
+
+@if (Model.Count == 0)
+{
+    <div id="movements-empty" class="alert alert-info" role="status">No hay movimientos para mostrar.</div>
+}
+else
+{
+    <div class="table-responsive bg-white border rounded shadow-sm">
+        <table class="table align-middle mb-0">
+            <thead class="table-light">
+                <tr><th scope="col">Producto</th><th scope="col">Tipo</th><th scope="col" class="text-end">Cantidad</th>
+                    <th scope="col">Fecha (UTC)</th><th scope="col">Proveedor o motivo</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var movement in Model)
+                {
+                    var entry = movement.MovementType == MovementType.Entry;
+                    <tr data-testid="movement-row-@movement.MovementId">
+                        <th scope="row" data-testid="movement-product">@movement.Product.Name</th>
+                        <td><span data-testid="movement-type" class="badge @(entry ? "bg-success text-white" : "bg-secondary text-white")">@(entry ? "Entrada" : "Salida")</span></td>
+                        <td data-testid="movement-quantity" class="text-end">@movement.Quantity</td>
+                        <td data-testid="movement-date">@movement.MovementDate.UtcDateTime.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td data-testid="movement-detail">@(entry ? movement.Supplier?.Name : movement.Reason)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

@@ -21,17 +21,21 @@ public class ProductViewModel
         ErrorMessage = "El precio debe estar entre 0,01 y 1.000.000.")]
     public decimal? Price { get; set; }
 
-    [Display(Name = "Existencia")]
-    [Required(ErrorMessage = "La existencia es obligatoria.")]
-    [Range(0, 100000, ErrorMessage = "La existencia debe estar entre 0 y 100.000.")]
-    public int? Stock { get; set; }
+    [Display(Name = "Categoría")]
+    [Range(1, int.MaxValue, ErrorMessage = "Selecciona una categoría.")]
+    public int CategoryId { get; set; }
+
+    [Display(Name = "Stock mínimo")]
+    [Range(0, int.MaxValue, ErrorMessage = "El stock mínimo debe ser mayor o igual a cero.")]
+    public int MinimumStock { get; set; } = 5;
 
     public Product ToProduct() => new()
     {
         Name = Name.Trim(),
         Description = Description.Trim(),
         Price = Price!.Value,
-        Stock = Stock!.Value
+        CategoryId = CategoryId,
+        MinimumStock = MinimumStock
     };
 
     public static ProductViewModel FromProduct(Product product) => new()
@@ -39,6 +43,7 @@ public class ProductViewModel
         Name = product.Name,
         Description = product.Description,
         Price = product.Price,
-        Stock = product.Stock
+        CategoryId = product.CategoryId,
+        MinimumStock = product.MinimumStock
     };
 }

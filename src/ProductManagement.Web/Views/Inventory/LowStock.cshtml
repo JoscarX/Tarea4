@@ -1,0 +1,37 @@
+@model IReadOnlyList<LowStockProductViewModel>
+@{
+    ViewData["Title"] = "Alertas de stock";
+}
+
+<h1 id="low-stock-title" class="h2 mb-4">Alertas de stock</h1>
+
+@if (Model.Count == 0)
+{
+    <div id="low-stock-empty" class="alert alert-info" role="status">No hay alertas de stock.</div>
+}
+else
+{
+    <div class="table-responsive bg-white border rounded shadow-sm">
+        <table class="table align-middle mb-0">
+            <thead class="table-light">
+                <tr><th scope="col">Producto</th><th scope="col">Categoría</th><th scope="col" class="text-end">Stock actual</th>
+                    <th scope="col" class="text-end">Stock mínimo</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var product in Model)
+                {
+                    <tr data-testid="low-stock-row-@product.Id">
+                        <th scope="row" data-testid="low-stock-name">@product.Name</th>
+                        <td>@product.Category</td>
+                        <td data-testid="low-stock-units" class="text-end">@product.Stock</td>
+                        <td data-testid="low-stock-minimum" class="text-end">@product.MinimumStock</td>
+                        <td><span data-testid="low-stock-status" class="badge @(product.IsOutOfStock ? "bg-danger text-white" : "bg-warning text-dark")">
+                            @(product.IsOutOfStock ? "Agotado" : "Bajo stock")
+                        </span></td>
+                        <td><a asp-action="Entry" asp-route-productId="@product.Id" class="btn btn-sm btn-outline-primary">Registrar entrada</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
