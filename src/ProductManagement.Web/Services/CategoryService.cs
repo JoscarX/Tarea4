@@ -45,4 +45,38 @@ public class CategoryService(InventoryDbContext database)
 
         return await query.OrderBy(category => category.Name).ToListAsync();
     }
+
+    public Task<Category?> GetByIdAsync(int id) =>
+        database.Categories.AsNoTracking().SingleOrDefaultAsync(category => category.CategoryId == id);
+
+    public async Task<bool> UpdateAsync(int id, CategoryViewModel input)
+    {
+        var category = await database.Categories.SingleOrDefaultAsync(item => item.CategoryId == id);
+
+        if (category is null)
+        {
+            return false;
+        }
+
+        var name = CatalogRules.Normalize(input.Name);
+
+        if (await database.Categories.AnyAsync(item => item.CategoryId != id && item.NormalizedName == name))
+        {
+            return false;
+        }
+
+        category.Name = input.Name;
+        category.NormalizedName = name;
+        category.Description = input.Description?.Trim();
+
+        try
+        {
+            await database.SaveChangesAsync();
+            return true;
+        }
+        catch (DbUpdateException exception) when (CatalogRules.IsDuplicate(exception))
+        {
+            return false;
+        }
+    }
 }

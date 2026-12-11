@@ -47,4 +47,48 @@ public class CategoriesController(CategoryService categories, ILogger<Categories
 
         return View(input);
     }
+
+    [HttpGet]
+    public async Task<IActionResult> Edit(int id)
+    {
+        var category = await categories.GetByIdAsync(id);
+        return category is null ? NotFound() : View(new CategoryViewModel
+        {
+            Name = category.Name,
+            Description = category.Description
+        });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(int id, CategoryViewModel input)
+    {
+        if (await categories.GetByIdAsync(id) is null)
+        {
+            return NotFound();
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return View(input);
+        }
+
+        try
+        {
+            if (await categories.UpdateAsync(id, input))
+            {
+                TempData["Success"] = "Categoría actualizada correctamente.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            ModelState.AddModelError(nameof(input.Name), "Ya existe una categoría con ese nombre.");
+        }
+        catch (DbUpdateException exception)
+        {
+            logger.LogError(exception, "Could not update category {CategoryId}.", id);
+            ModelState.AddModelError(string.Empty, "No se pudo actualizar la categoría. Intenta de nuevo.");
+        }
+
+        return View(input);
+    }
 }
