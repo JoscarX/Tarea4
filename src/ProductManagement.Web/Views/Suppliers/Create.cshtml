@@ -1,0 +1,38 @@
+@model SupplierViewModel
+@{
+    ViewData["Title"] = "Nuevo proveedor";
+}
+
+<section class="col-lg-8 col-xl-7">
+    <h1 class="h3 mb-3">Nuevo proveedor</h1>
+    <partial name="_CatalogNotice" />
+    <form id="supplier-form" class="card card-body p-4 shadow-sm" asp-action="Create" method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Name" for="supplier-name" class="form-label"></label>
+            <input id="supplier-name" name="@Html.NameFor(input => input.Name)" value="@Model.Name" class="form-control" />
+            <span asp-validation-for="Name" id="supplier-name-error" class="text-danger"></span>
+        </div>
+        <div class="row">
+            <div class="col-sm-6 mb-3">
+                <label asp-for="Phone" for="supplier-phone" class="form-label"></label>
+                <input asp-for="Phone" id="supplier-phone" type="tel" class="form-control" />
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
+            <div class="col-sm-6 mb-3">
+                <label asp-for="Email" for="supplier-email" class="form-label"></label>
+                <input asp-for="Email" id="supplier-email" type="email" class="form-control" />
+                <span asp-validation-for="Email" id="supplier-email-error" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Address" for="supplier-address" class="form-label"></label>
+            <input asp-for="Address" id="supplier-address" class="form-control" />
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+        <div class="d-flex gap-2">
+            <button id="supplier-save-button" type="submit" class="btn btn-primary">Guardar</button>
+            <a asp-controller="Product" asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</section>
