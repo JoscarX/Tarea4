@@ -1,0 +1,6 @@
+@if (TempData["Success"] is string message && TempData["MovementStock"] is int stock)
+{
+    <div id="movement-success" class="alert alert-success" role="status">
+        <span>@message</span> Stock actualizado: <strong id="movement-stock">@stock</strong>.
+    </div>
+}
