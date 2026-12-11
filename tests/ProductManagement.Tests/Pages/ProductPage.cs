@@ -50,8 +50,11 @@ internal sealed class ProductPage(IWebDriver driver) : BrowserPage(driver)
     public void ChooseCategory(string name) =>
         new SelectElement(Visible(By.Id("product-category"))).SelectByText(name);
 
-    public string ReadCategory(string name) =>
-        Cell(Driver.FindElements(RowLocator).Single(row => Cell(row, "name") == name), "category");
+    public string ReadCategory(string name)
+    {
+        WaitForListing();
+        return Cell(Driver.FindElements(RowLocator).Single(row => Cell(row, "name") == name), "category");
+    }
 
     public void OpenEdit(int id)
     {
