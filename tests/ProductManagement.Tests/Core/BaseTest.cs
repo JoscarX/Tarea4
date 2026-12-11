@@ -1,3 +1,4 @@
+using System.Reflection;
 using AventStack.ExtentReports;
 using NUnit.Framework;
 using NUnit.Framework.Interfaces;
@@ -20,7 +21,9 @@ public abstract class BaseTest
     [SetUp]
     public async Task SetUpScenario()
     {
-        _scenario = TestData.GetScenario(TestContext.CurrentContext.Test.Name);
+        var name = TestContext.CurrentContext.Test.MethodName!;
+        _scenario = GetType().GetMethod(name)?.GetCustomAttribute<ScenarioCaseAttribute>()?.Describe(name)
+            ?? TestData.GetScenario(name);
         _report = ReportManager.StartScenario(_scenario);
 
         var dataset = TestContext.CurrentContext.Test.Properties.Get("Dataset") as string ?? "Seeded";
