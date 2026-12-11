@@ -1,0 +1,17 @@
+@model MovementViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+<div asp-validation-summary="ModelOnly" id="inventory-operation-error" class="text-danger"></div>
+<div class="mb-3">
+    <label asp-for="ProductId" for="inventory-product" class="form-label"></label>
+    <select asp-for="ProductId" asp-items="@(ViewData["Products"] as List<SelectListItem>)"
+            id="inventory-product" class="form-select">
+        <option value="">Selecciona un producto</option>
+    </select>
+    <span asp-validation-for="ProductId" id="inventory-product-error" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Quantity" for="inventory-quantity" class="form-label"></label>
+    <input asp-for="Quantity" id="inventory-quantity" type="number" step="1" class="form-control" />
+    <span asp-validation-for="Quantity" id="inventory-quantity-error" class="text-danger"></span>
+</div>

@@ -42,6 +42,8 @@ public static class ProductManagementApplication
         builder.Services.AddScoped<IProductService, ProductService>();
         builder.Services.AddScoped<CategoryService>();
         builder.Services.AddScoped<SupplierService>();
+        builder.Services.AddScoped<InventoryService>();
+        builder.Services.AddSingleton(TimeProvider.System);
 
         var app = builder.Build();
         var spanish = CultureInfo.GetCultureInfo("es-CL");
