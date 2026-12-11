@@ -40,6 +40,7 @@ public static class ProductManagementApplication
             ?? throw new InvalidOperationException("Falta ConnectionStrings:Inventory.");
         builder.Services.AddDbContext<InventoryDbContext>(options => options.UseSqlServer(connection));
         builder.Services.AddScoped<IProductService, ProductService>();
+        builder.Services.AddScoped<CategoryService>();
 
         var app = builder.Build();
         var spanish = CultureInfo.GetCultureInfo("es-CL");

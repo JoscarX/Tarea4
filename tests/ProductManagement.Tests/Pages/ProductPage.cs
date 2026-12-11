@@ -44,6 +44,15 @@ internal sealed class ProductPage(IWebDriver driver) : BrowserPage(driver)
         Visible(By.Id("product-form"));
     }
 
+    public string[] CategoryOptions => new SelectElement(Visible(By.Id("product-category"))).Options
+        .Select(option => option.Text).ToArray();
+
+    public void ChooseCategory(string name) =>
+        new SelectElement(Visible(By.Id("product-category"))).SelectByText(name);
+
+    public string ReadCategory(string name) =>
+        Cell(Driver.FindElements(RowLocator).Single(row => Cell(row, "name") == name), "category");
+
     public void OpenEdit(int id)
     {
         Visible(By.CssSelector($"[data-testid='product-edit-{id}']")).Click();

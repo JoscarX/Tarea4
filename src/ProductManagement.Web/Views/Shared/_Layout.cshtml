@@ -12,6 +12,7 @@
             <a class="navbar-brand fw-semibold" asp-controller="Product" asp-action="Index">ProductManagement</a>
             @if (User.Identity?.IsAuthenticated == true)
             {
+                <a class="nav-link text-white" asp-controller="Categories" asp-action="Create">Categorías</a>
                 <form asp-controller="Auth" asp-action="Logout" method="post">
                     <button class="btn btn-sm btn-outline-light" id="btn-logout" type="submit">Cerrar sesión</button>
                 </form>
