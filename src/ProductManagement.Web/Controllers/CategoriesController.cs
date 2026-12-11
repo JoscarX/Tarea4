@@ -10,6 +10,14 @@ namespace ProductManagement.Web.Controllers;
 public class CategoriesController(CategoryService categories, ILogger<CategoriesController> logger) : Controller
 {
     [HttpGet]
+    public async Task<IActionResult> Index(string? search)
+    {
+        var term = search?.Trim();
+        ViewData["Search"] = term;
+        return View(await categories.GetAllAsync(term));
+    }
+
+    [HttpGet]
     public IActionResult Create() => View(new CategoryViewModel());
 
     [HttpPost]
@@ -26,7 +34,7 @@ public class CategoriesController(CategoryService categories, ILogger<Categories
             if (await categories.CreateAsync(input))
             {
                 TempData["Success"] = "Categoría registrada correctamente.";
-                return RedirectToAction(nameof(Create));
+                return RedirectToAction(nameof(Index));
             }
 
             ModelState.AddModelError(nameof(input.Name), "Ya existe una categoría con ese nombre.");

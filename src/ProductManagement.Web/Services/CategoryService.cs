@@ -33,4 +33,16 @@ public class CategoryService(InventoryDbContext database)
             return false;
         }
     }
+
+    public async Task<IReadOnlyList<Category>> GetAllAsync(string? search)
+    {
+        var query = database.Categories.AsNoTracking();
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            query = query.Where(category => category.Name.Contains(search));
+        }
+
+        return await query.OrderBy(category => category.Name).ToListAsync();
+    }
 }
