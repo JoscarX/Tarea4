@@ -10,6 +10,14 @@ namespace ProductManagement.Web.Controllers;
 public class SuppliersController(SupplierService suppliers, ILogger<SuppliersController> logger) : Controller
 {
     [HttpGet]
+    public async Task<IActionResult> Index(string? search)
+    {
+        var term = search?.Trim();
+        ViewData["Search"] = term;
+        return View(await suppliers.GetAllAsync(term));
+    }
+
+    [HttpGet]
     public IActionResult Create() => View(new SupplierViewModel());
 
     [HttpPost]
@@ -26,7 +34,7 @@ public class SuppliersController(SupplierService suppliers, ILogger<SuppliersCon
             if (await suppliers.CreateAsync(input))
             {
                 TempData["Success"] = "Proveedor registrado correctamente.";
-                return RedirectToAction(nameof(Create));
+                return RedirectToAction(nameof(Index));
             }
 
             ModelState.AddModelError(nameof(input.Name), "Ya existe un proveedor con ese nombre.");
