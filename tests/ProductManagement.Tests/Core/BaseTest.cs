@@ -2,7 +2,6 @@ using AventStack.ExtentReports;
 using NUnit.Framework;
 using NUnit.Framework.Interfaces;
 using OpenQA.Selenium;
-using ProductManagement.Tests.Configuration;
 using ProductManagement.Tests.Helpers;
 using ProductManagement.Tests.Pages;
 
@@ -25,9 +24,7 @@ public abstract class BaseTest
         _report = ReportManager.StartScenario(_scenario);
 
         var dataset = TestContext.CurrentContext.Test.Properties.Get("Dataset") as string ?? "Seeded";
-        using var client = new HttpClient { BaseAddress = TestSettings.BaseUrl, Timeout = TimeSpan.FromSeconds(15) };
-        using var response = await client.PostAsync($"/testing/products/reset?dataset={dataset}", null);
-        response.EnsureSuccessStatusCode();
+        await TestLifecycle.Database.ResetAsync(dataset);
 
         _driver = DriverFactory.Create();
     }

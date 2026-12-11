@@ -1,9 +1,10 @@
 using System.Globalization;
-using System.Net;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using ProductManagement.Web.Models;
+using ProductManagement.Web.Data;
 using ProductManagement.Web.Services;
 using ProductManagement.Web.Services.Interfaces;
 
@@ -11,7 +12,7 @@ namespace ProductManagement.Web;
 
 public static class ProductManagementApplication
 {
-    public static WebApplication Build(WebApplicationOptions options)
+    public static WebApplication Build(WebApplicationOptions options, string? databaseConnection = null)
     {
         var builder = WebApplication.CreateBuilder(options);
         var urls = Environment.GetEnvironmentVariable("ASPNETCORE_URLS");
@@ -35,8 +36,10 @@ public static class ProductManagementApplication
 
         builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
         builder.Services.AddSingleton<IAuthService, AuthService>();
-        builder.Services.AddSingleton<ProductService>();
-        builder.Services.AddSingleton<IProductService>(services => services.GetRequiredService<ProductService>());
+        var connection = databaseConnection ?? builder.Configuration.GetConnectionString("Inventory")
+            ?? throw new InvalidOperationException("Falta ConnectionStrings:Inventory.");
+        builder.Services.AddDbContext<InventoryDbContext>(options => options.UseSqlServer(connection));
+        builder.Services.AddScoped<IProductService, ProductService>();
 
         var app = builder.Build();
         var spanish = CultureInfo.GetCultureInfo("es-CL");
@@ -54,34 +57,10 @@ public static class ProductManagementApplication
         app.UseAuthentication();
         app.UseAuthorization();
 
-        if (app.Environment.IsEnvironment("Testing"))
-        {
-            app.MapPost("/testing/products/reset", ResetProducts);
-        }
-
         app.MapControllerRoute(
             name: "default",
             pattern: "{controller=Product}/{action=Index}/{id?}");
 
         return app;
-    }
-
-    private static IResult ResetProducts(HttpContext context, string? dataset, ProductService products)
-    {
-        var address = context.Connection.RemoteIpAddress;
-
-        if (address is null || !IPAddress.IsLoopback(address.IsIPv4MappedToIPv6 ? address.MapToIPv4() : address))
-        {
-            return Results.NotFound();
-        }
-
-        if (!Enum.TryParse<ProductDataset>(dataset, ignoreCase: false, out var parsed)
-            || parsed.ToString() != dataset)
-        {
-            return Results.BadRequest();
-        }
-
-        products.Reset(parsed);
-        return Results.NoContent();
     }
 }

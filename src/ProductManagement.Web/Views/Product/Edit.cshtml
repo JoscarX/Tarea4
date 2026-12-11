@@ -9,5 +9,10 @@
     <form asp-action="Edit" asp-route-id="@productId" id="product-form" class="card card-body p-4 shadow-sm"
           method="post" novalidate>
         <partial name="_ProductFields" model="Model" />
+        <div class="mb-3">
+            <label for="product-stock" class="form-label">Stock actual</label>
+            <input id="product-stock" class="form-control" value="@(ViewData["CurrentStock"])" readonly />
+        </div>
+        <partial name="_ProductActions" />
     </form>
 </section>
