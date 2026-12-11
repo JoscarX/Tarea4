@@ -112,4 +112,12 @@ public class InventoryService(InventoryDbContext database, TimeProvider time, IL
         return await query.OrderByDescending(movement => movement.MovementDate)
             .ThenByDescending(movement => movement.MovementId).ToListAsync();
     }
+
+    public async Task<IReadOnlyList<LowStockProductViewModel>> GetLowStockProductsAsync() =>
+        await database.Products.AsNoTracking()
+            .Where(product => product.IsActive && product.Stock <= product.MinimumStock)
+            .OrderBy(product => product.Stock).ThenBy(product => product.Name)
+            .Select(product => new LowStockProductViewModel(
+                product.Id, product.Name, product.Category.Name, product.Stock, product.MinimumStock))
+            .ToListAsync();
 }

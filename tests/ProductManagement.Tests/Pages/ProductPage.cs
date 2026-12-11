@@ -141,4 +141,7 @@ internal sealed class ProductPage(IWebDriver driver) : BrowserPage(driver)
 
     private static string Cell(IWebElement row, string field) =>
         row.FindElement(By.CssSelector($"[data-testid='product-{field}']")).Text;
+
+    public void SetMinimumStock(int minimum) =>
+        Fill("product-minimum", minimum.ToString(CultureInfo.InvariantCulture));
 }

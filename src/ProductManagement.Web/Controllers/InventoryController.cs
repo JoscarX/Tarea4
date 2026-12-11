@@ -83,6 +83,9 @@ public class InventoryController(InventoryService inventory, InventoryDbContext 
         return View(filter);
     }
 
+    [HttpGet]
+    public async Task<IActionResult> LowStock() => View(await inventory.GetLowStockProductsAsync());
+
     private async Task LoadOptionsAsync(bool includeSuppliers)
     {
         var products = await database.Products.AsNoTracking()
