@@ -1,6 +1,7 @@
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using ProductManagement.Web.Data;
+using ProductManagement.Web.Models;
 
 namespace ProductManagement.Tests.Core;
 
@@ -37,6 +38,20 @@ internal sealed class TestDatabase(string connectionString)
             database.Products.AddRange(dataset == "Single" ? products.Take(1) : products);
             await database.SaveChangesAsync();
             await database.Database.ExecuteSqlRawAsync("SET IDENTITY_INSERT dbo.Products OFF");
+        }
+
+        if (dataset == "History")
+        {
+            database.Products.Local.Single(product => product.Id == 1).Stock += 2;
+            database.Products.Local.Single(product => product.Id == 2).Stock -= 2;
+            database.Movements.AddRange(
+                new InventoryMovement { ProductId = 1, SupplierId = 1, MovementType = MovementType.Entry,
+                    Quantity = 3, MovementDate = new DateTimeOffset(2026, 12, 8, 23, 59, 0, TimeSpan.Zero) },
+                new InventoryMovement { ProductId = 2, MovementType = MovementType.Exit,
+                    Quantity = 2, Reason = "Pedido", MovementDate = new DateTimeOffset(2026, 12, 9, 10, 0, 0, TimeSpan.Zero) },
+                new InventoryMovement { ProductId = 1, MovementType = MovementType.Exit,
+                    Quantity = 1, Reason = "Muestra", MovementDate = new DateTimeOffset(2026, 12, 9, 11, 30, 0, TimeSpan.Zero) });
+            await database.SaveChangesAsync();
         }
 
         await transaction.CommitAsync();
