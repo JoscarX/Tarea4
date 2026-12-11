@@ -19,13 +19,15 @@ else
 {
     <div class="table-responsive bg-white border rounded shadow-sm">
         <table class="table align-middle mb-0">
-            <thead class="table-light"><tr><th scope="col">Nombre</th><th scope="col">Descripción</th></tr></thead>
+            <thead class="table-light"><tr><th scope="col">Nombre</th><th scope="col">Descripción</th><th scope="col">Acciones</th></tr></thead>
             <tbody>
                 @foreach (var category in Model)
                 {
                     <tr data-testid="category-row-@category.CategoryId">
                         <th scope="row" data-testid="catalog-name">@category.Name</th>
                         <td>@(category.Description ?? "—")</td>
+                        <td><a asp-action="Edit" asp-route-id="@category.CategoryId" data-testid="category-edit-@category.CategoryId"
+                               class="btn btn-sm btn-outline-primary">Editar</a></td>
                     </tr>
                 }
             </tbody>

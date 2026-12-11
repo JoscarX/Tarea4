@@ -43,4 +43,14 @@ internal sealed class CategoriesPage(IWebDriver driver) : BrowserPage(driver)
         WaitUntil(browser => browser.FindElements(locator)
             .Any(title => title.Displayed && !title.Equals(original)));
     }
+
+    public string CurrentName => Visible(By.Id("category-name")).GetDomProperty("value") ?? string.Empty;
+    public string CurrentDescription => Visible(By.Id("category-description")).GetDomProperty("value") ?? string.Empty;
+
+    public void OpenEdit(int id)
+    {
+        OpenList();
+        Visible(By.CssSelector($"[data-testid='category-edit-{id}']")).Click();
+        Visible(By.Id("category-form"));
+    }
 }

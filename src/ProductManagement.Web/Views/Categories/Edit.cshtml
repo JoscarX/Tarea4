@@ -1,0 +1,12 @@
+@model CategoryViewModel
+@{
+    ViewData["Title"] = "Editar categoría";
+    var id = ViewContext.RouteData.Values["id"];
+}
+
+<section class="col-lg-8 col-xl-7">
+    <h1 class="h3 mb-3">Editar categoría</h1>
+    <form id="category-form" class="card card-body p-4 shadow-sm" asp-action="Edit" asp-route-id="@id" method="post" novalidate>
+        <partial name="_CategoryFields" model="Model" />
+    </form>
+</section>
