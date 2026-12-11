@@ -81,4 +81,35 @@ public class InventoryService(InventoryDbContext database, TimeProvider time, IL
             return new(null, string.Empty, "No se pudo registrar el movimiento. Intenta de nuevo.");
         }
     }
+
+    public async Task<IReadOnlyList<InventoryMovement>> GetMovementsAsync(MovementFilterViewModel filter)
+    {
+        var query = database.Movements.AsNoTracking()
+            .Include(movement => movement.Product).Include(movement => movement.Supplier).AsQueryable();
+
+        if (filter.ProductId is int productId)
+        {
+            query = query.Where(movement => movement.ProductId == productId);
+        }
+
+        if (filter.Type is MovementType type)
+        {
+            query = query.Where(movement => movement.MovementType == type);
+        }
+
+        if (filter.From is DateOnly from)
+        {
+            var first = new DateTimeOffset(from.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero);
+            query = query.Where(movement => movement.MovementDate >= first);
+        }
+
+        if (filter.To is DateOnly to && to < DateOnly.MaxValue)
+        {
+            var next = new DateTimeOffset(to.AddDays(1).ToDateTime(TimeOnly.MinValue), TimeSpan.Zero);
+            query = query.Where(movement => movement.MovementDate < next);
+        }
+
+        return await query.OrderByDescending(movement => movement.MovementDate)
+            .ThenByDescending(movement => movement.MovementId).ToListAsync();
+    }
 }

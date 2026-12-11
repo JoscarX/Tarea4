@@ -1,0 +1,46 @@
+@model MovementFilterViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Historial de movimientos";
+}
+
+<h1 id="movement-history-title" class="h2 mb-4">Historial de movimientos</h1>
+<form asp-action="History" method="get" novalidate class="card card-body mb-4">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="row g-3">
+        <div class="col-sm-6 col-lg-3">
+            <label asp-for="ProductId" for="history-product" class="form-label"></label>
+            <select asp-for="ProductId" asp-items="@(ViewData["Products"] as List<SelectListItem>)"
+                    id="history-product" class="form-select"><option value="">Todos los productos</option></select>
+            <span asp-validation-for="ProductId" class="text-danger"></span>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <label asp-for="Type" for="history-type" class="form-label"></label>
+            <select asp-for="Type" id="history-type" class="form-select">
+                <option value="">Todos los tipos</option>
+                <option value="Entry">Entrada</option>
+                <option value="Exit">Salida</option>
+            </select>
+            <span asp-validation-for="Type" class="text-danger"></span>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <label asp-for="From" for="history-from" class="form-label"></label>
+            <input asp-for="From" id="history-from" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+            <span asp-validation-for="From" id="history-from-error" class="text-danger"></span>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <label asp-for="To" for="history-to" class="form-label"></label>
+            <input asp-for="To" id="history-to" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+            <span asp-validation-for="To" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="d-flex gap-2 mt-3">
+        <button id="history-submit" class="btn btn-primary" type="submit">Filtrar</button>
+        <a asp-action="History" class="btn btn-outline-secondary">Limpiar</a>
+    </div>
+</form>
+
+@if (ViewData.ModelState.IsValid)
+{
+    <partial name="_MovementTable" model="Model.Movements" />
+}

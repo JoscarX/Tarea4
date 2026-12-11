@@ -69,6 +69,20 @@ public class InventoryController(InventoryService inventory, InventoryDbContext 
         return View(input);
     }
 
+    [HttpGet]
+    public async Task<IActionResult> History(MovementFilterViewModel filter)
+    {
+        ViewData["Products"] = await database.Products.AsNoTracking().OrderBy(product => product.Name)
+            .Select(product => new SelectListItem(product.Name, product.Id.ToString())).ToListAsync();
+
+        if (ModelState.IsValid)
+        {
+            filter.Movements = await inventory.GetMovementsAsync(filter);
+        }
+
+        return View(filter);
+    }
+
     private async Task LoadOptionsAsync(bool includeSuppliers)
     {
         var products = await database.Products.AsNoTracking()

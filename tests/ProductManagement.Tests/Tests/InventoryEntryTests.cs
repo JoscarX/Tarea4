@@ -64,7 +64,7 @@ public class InventoryEntryTests : BaseTest
 
     [Test]
     [ScenarioCase("CP-011-05", "HU-11", "Verificar el movimiento de entrada", "El historial persistido contiene el producto, el proveedor, la cantidad y una fecha UTC.")]
-    public void PersistsMovementWithSupplier()
+    public void ShowsMovementWithSupplierInHistory()
     {
         SignIn();
         var page = new InventoryMovementPage(Driver);
@@ -79,6 +79,10 @@ public class InventoryEntryTests : BaseTest
         Assert.That((movement.ProductId, movement.SupplierId, movement.Quantity, movement.MovementType),
             Is.EqualTo((1, (int?)2, 4, MovementType.Entry)));
         Assert.That(movement.MovementDate, Is.InRange(started, DateTimeOffset.UtcNow));
+        var history = new InventoryHistoryPage(Driver);
+        history.Open();
+        Assert.That(history.Values("detail"), Is.EqualTo(new[] { "Suministros Digitales" }));
+        Assert.That(history.Values("quantity"), Is.EqualTo(new[] { "4" }));
     }
 
     [Test]
