@@ -40,6 +40,35 @@ public class InventoryController(InventoryService inventory, InventoryDbContext 
         return View(input);
     }
 
+    [HttpGet]
+    public async Task<IActionResult> Exit(int? productId)
+    {
+        await LoadOptionsAsync(includeSuppliers: false);
+        return View(new InventoryExitViewModel { ProductId = productId ?? 0 });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Exit(InventoryExitViewModel input)
+    {
+        if (ModelState.IsValid)
+        {
+            var result = await inventory.RegisterExitAsync(input);
+
+            if (result.Stock is int stock)
+            {
+                TempData["Success"] = "Salida registrada correctamente.";
+                TempData["MovementStock"] = stock;
+                return RedirectToAction(nameof(Exit), new { input.ProductId });
+            }
+
+            ModelState.AddModelError(result.ErrorField!, result.Error!);
+        }
+
+        await LoadOptionsAsync(includeSuppliers: false);
+        return View(input);
+    }
+
     private async Task LoadOptionsAsync(bool includeSuppliers)
     {
         var products = await database.Products.AsNoTracking()

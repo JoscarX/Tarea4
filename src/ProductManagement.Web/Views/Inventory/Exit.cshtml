@@ -1,0 +1,18 @@
+@model InventoryExitViewModel
+@{
+    ViewData["Title"] = "Salida de inventario";
+}
+
+<section class="col-lg-8 col-xl-7">
+    <h1 class="h3 mb-3">Salida de inventario</h1>
+    <partial name="_MovementNotice" />
+    <form id="inventory-form" asp-action="Exit" method="post" novalidate class="card card-body p-4 shadow-sm">
+        <partial name="_MovementFields" model="Model" />
+        <div class="mb-3">
+            <label asp-for="Reason" for="inventory-reason" class="form-label"></label>
+            <textarea asp-for="Reason" id="inventory-reason" rows="3" class="form-control"></textarea>
+            <span asp-validation-for="Reason" id="inventory-reason-error" class="text-danger"></span>
+        </div>
+        <div><button id="inventory-submit-button" type="submit" class="btn btn-primary">Registrar salida</button></div>
+    </form>
+</section>

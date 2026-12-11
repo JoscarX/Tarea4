@@ -23,6 +23,19 @@ internal sealed class InventoryMovementPage(IWebDriver driver) : BrowserPage(dri
         Visible(By.Id("inventory-submit-button")).Click();
     }
 
+    public void OpenExit()
+    {
+        OpenPath("/Inventory/Exit");
+        Visible(By.Id("inventory-form"));
+    }
+
+    public void RegisterExit(int product, int quantity, string reason)
+    {
+        ChooseProductAndQuantity(product, quantity);
+        Fill("inventory-reason", reason);
+        Visible(By.Id("inventory-submit-button")).Click();
+    }
+
     private void ChooseProductAndQuantity(int product, int quantity)
     {
         new SelectElement(Visible(By.Id("inventory-product"))).SelectByValue(product.ToString(CultureInfo.InvariantCulture));
