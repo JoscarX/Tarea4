@@ -20,5 +20,3 @@ Para ejecutar todas las pruebas desde una terminal en la raíz:
 ```powershell
 dotnet test
 ```
-
-- [Reportes 1.0](TestResults/v1.0.0/) y [reportes 2.0](TestResults/v2.0.0/)
