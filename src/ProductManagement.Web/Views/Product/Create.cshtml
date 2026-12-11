@@ -1,4 +1,4 @@
-@model ProductViewModel
+@model CreateProductViewModel
 @{
     ViewData["Title"] = "Nuevo producto";
 }
@@ -7,5 +7,11 @@
     <h1 class="h3 mb-3">Nuevo producto</h1>
     <form asp-action="Create" id="product-form" class="card card-body p-4 shadow-sm" method="post" novalidate>
         <partial name="_ProductFields" model="Model" />
+        <div class="mb-3">
+            <label asp-for="Stock" for="product-stock" class="form-label"></label>
+            <input asp-for="Stock" id="product-stock" type="number" step="1" class="form-control" />
+            <span asp-validation-for="Stock" id="product-stock-error" class="text-danger"></span>
+        </div>
+        <partial name="_ProductActions" />
     </form>
 </section>

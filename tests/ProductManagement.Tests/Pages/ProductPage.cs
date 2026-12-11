@@ -1,5 +1,6 @@
 using System.Globalization;
 using OpenQA.Selenium;
+using OpenQA.Selenium.Support.UI;
 using ProductManagement.Tests.Helpers;
 
 namespace ProductManagement.Tests.Pages;
@@ -39,6 +40,7 @@ internal sealed class ProductPage(IWebDriver driver) : BrowserPage(driver)
     public void OpenCreate()
     {
         Visible(By.Id("btn-new-product")).Click();
+        new SelectElement(Visible(By.Id("product-category"))).SelectByText("General");
         Visible(By.Id("product-form"));
     }
 
@@ -53,7 +55,10 @@ internal sealed class ProductPage(IWebDriver driver) : BrowserPage(driver)
         Fill("product-name", product.Name);
         Fill("product-description", product.Description);
         Fill("product-price", product.Price.ToString(CultureInfo.InvariantCulture));
-        Fill("product-stock", product.Stock.ToString(CultureInfo.InvariantCulture));
+        if (Visible(By.Id("product-stock")).GetDomAttribute("readonly") is null)
+        {
+            Fill("product-stock", product.Stock.ToString(CultureInfo.InvariantCulture));
+        }
     }
 
     public void Save()

@@ -1,72 +1,144 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using ProductManagement.Web.Data;
 using ProductManagement.Web.Services.Interfaces;
 using ProductManagement.Web.ViewModels;
 
 namespace ProductManagement.Web.Controllers;
 
 [Authorize]
-public class ProductController(IProductService products) : Controller
+public class ProductController(IProductService products, InventoryDbContext database) : Controller
 {
     [HttpGet]
-    public IActionResult Index(string? search)
+    public async Task<IActionResult> Index(string? search)
     {
         var term = search?.Trim() ?? string.Empty;
-        return View(new ProductListViewModel(products.GetAll(term), term));
+        return View(new ProductListViewModel(await products.GetAllAsync(term), term));
     }
 
     [HttpGet]
-    public IActionResult Create() => View(new ProductViewModel());
-
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public IActionResult Create(ProductViewModel input)
+    public async Task<IActionResult> Create()
     {
-        if (!ModelState.IsValid)
-        {
-            return View(input);
-        }
-
-        products.Create(input.ToProduct());
-        TempData["Success"] = "Producto registrado correctamente.";
-        return RedirectToAction(nameof(Index));
-    }
-
-    [HttpGet]
-    public IActionResult Edit(int id)
-    {
-        var product = products.GetById(id);
-        return product is null ? NotFound() : View(ProductViewModel.FromProduct(product));
+        await LoadCategoriesAsync();
+        return View(new CreateProductViewModel());
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Edit(int id, ProductViewModel input)
+    public async Task<IActionResult> Create(CreateProductViewModel input)
     {
-        if (!ModelState.IsValid)
+        await ValidateCategoryAsync(input.CategoryId);
+
+        if (ModelState.IsValid)
         {
-            return products.GetById(id) is null ? NotFound() : View(input);
+            try
+            {
+                var product = input.ToProduct();
+                product.Stock = input.Stock!.Value;
+                await products.CreateAsync(product);
+                TempData["Success"] = "Producto registrado correctamente.";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (DbUpdateException)
+            {
+                ModelState.AddModelError(string.Empty, "No se pudo registrar el producto. Intenta de nuevo.");
+            }
         }
 
-        if (!products.Update(id, input.ToProduct()))
+        await LoadCategoriesAsync();
+        return View(input);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Edit(int id)
+    {
+        var product = await products.GetByIdAsync(id);
+
+        if (product is null)
         {
             return NotFound();
         }
 
-        TempData["Success"] = "Producto actualizado correctamente.";
-        return RedirectToAction(nameof(Index));
+        await LoadCategoriesAsync();
+        ViewData["CurrentStock"] = product.Stock;
+        return View(ProductViewModel.FromProduct(product));
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Delete(int id)
+    public async Task<IActionResult> Edit(int id, ProductViewModel input)
     {
-        if (!products.Delete(id))
+        var product = await products.GetByIdAsync(id);
+
+        if (product is null)
         {
             return NotFound();
         }
 
-        TempData["Success"] = "Producto eliminado correctamente.";
+        await ValidateCategoryAsync(input.CategoryId);
+
+        if (ModelState.IsValid)
+        {
+            try
+            {
+                if (!await products.UpdateAsync(id, input.ToProduct()))
+                {
+                    return NotFound();
+                }
+
+                TempData["Success"] = "Producto actualizado correctamente.";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                ModelState.AddModelError(string.Empty, "El producto cambió durante la edición. Recarga la página.");
+            }
+            catch (DbUpdateException)
+            {
+                ModelState.AddModelError(string.Empty, "No se pudo actualizar el producto. Intenta de nuevo.");
+            }
+        }
+
+        await LoadCategoriesAsync();
+        ViewData["CurrentStock"] = product.Stock;
+        return View(input);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete(int id)
+    {
+        try
+        {
+            if (!await products.DeleteAsync(id))
+            {
+                return NotFound();
+            }
+
+            TempData["Success"] = "Producto eliminado correctamente.";
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            TempData["Error"] = "El producto cambió durante la eliminación. Intenta de nuevo.";
+        }
+
         return RedirectToAction(nameof(Index));
+    }
+
+    private async Task ValidateCategoryAsync(int id)
+    {
+        if (id > 0 && !await database.Categories.AnyAsync(category => category.CategoryId == id))
+        {
+            ModelState.AddModelError(nameof(ProductViewModel.CategoryId), "La categoría seleccionada no existe.");
+        }
+    }
+
+    private async Task LoadCategoriesAsync()
+    {
+        ViewData["Categories"] = await database.Categories.AsNoTracking().OrderBy(category => category.Name)
+            .Select(category => new SelectListItem(category.Name, category.CategoryId.ToString()))
+            .ToListAsync();
     }
 }

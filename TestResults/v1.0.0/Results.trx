@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="a53eb4ac-11a6-43c3-b0d4-a7c8f10e8af7" name="josca@XJOSCARX 2026-12-10 23:02:51" runUser="XJOSCARX\josca" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-10T23:02:51.7619288-03:00" queuing="2026-12-10T23:02:51.7619289-03:00" start="2026-12-10T23:02:40.5598997-03:00" finish="2026-12-10T23:03:21.6833797-03:00" />
+  <TestSettings name="default" id="998eb653-e57f-465b-bcf8-300e02afef22">
+    <Deployment runDeploymentRoot="josca_XJOSCARX_2026-12-10_23_02_51" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="9f56dd68-d634-4eb3-826f-6230b107ce0e" testId="c67f4794-366e-500c-5ccb-d24b723478fe" testName="CP06_MaximumNameLength_IsAccepted" computerName="XJOSCARX" duration="00:00:01.9635510" startTime="2026-12-10T23:02:53.7851092-03:00" endTime="2026-12-10T23:02:55.7486602-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9f56dd68-d634-4eb3-826f-6230b107ce0e" />
+    <UnitTestResult executionId="9ee0cc66-0591-4590-a6a9-943bdf164898" testId="0a702172-32c5-72a9-5cc8-8849e728471f" testName="CP03_MaximumPasswordLength_AllowsLogin" computerName="XJOSCARX" duration="00:00:01.6554720" startTime="2026-12-10T23:03:04.4701717-03:00" endTime="2026-12-10T23:03:06.1256430-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9ee0cc66-0591-4590-a6a9-943bdf164898" />
+    <UnitTestResult executionId="1cbdf93a-45c4-4bda-88bb-9f76136bc722" testId="84635167-0f56-c13f-8d4d-606933dc39e2" testName="CP09_EmptyDataset_ShowsEmptyList" computerName="XJOSCARX" duration="00:00:01.7209740" startTime="2026-12-10T23:03:10.0801563-03:00" endTime="2026-12-10T23:03:11.8011300-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1cbdf93a-45c4-4bda-88bb-9f76136bc722" />
+    <UnitTestResult executionId="a7064f5d-eb60-4fe7-ac7b-b6a0d297e064" testId="f19794ca-2904-f6a2-51d1-8201f24e6ba1" testName="CP05_NegativePrice_IsRejected" computerName="XJOSCARX" duration="00:00:02.0454730" startTime="2026-12-10T23:02:51.7395851-03:00" endTime="2026-12-10T23:02:53.7850577-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a7064f5d-eb60-4fe7-ac7b-b6a0d297e064" />
+    <UnitTestResult executionId="2cd6f206-f2bc-4371-bb7e-762dfe84b9a7" testId="a9c04269-6b56-13bb-95e8-00b6daf5b885" testName="CP04_ValidProduct_IsSaved" computerName="XJOSCARX" duration="00:00:09.8804340" startTime="2026-12-10T23:02:41.8585689-03:00" endTime="2026-12-10T23:02:51.7389781-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2cd6f206-f2bc-4371-bb7e-762dfe84b9a7" />
+    <UnitTestResult executionId="8fa304e9-8d61-42bb-9555-670c61ce8e80" testId="0464efbe-e48f-89f0-bdc4-2031237a5d43" testName="CP14_CancelledDeletion_PreservesProduct" computerName="XJOSCARX" duration="00:00:01.8154010" startTime="2026-12-10T23:02:57.7246183-03:00" endTime="2026-12-10T23:02:59.5400190-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8fa304e9-8d61-42bb-9555-670c61ce8e80" />
+    <UnitTestResult executionId="180b8db6-b447-4c9b-97fb-637700e59613" testId="4fd76cda-3ce4-f411-5420-55351cbc1634" testName="CP02_InvalidCredentials_KeepListProtected" computerName="XJOSCARX" duration="00:00:01.6175679" startTime="2026-12-10T23:03:02.8525623-03:00" endTime="2026-12-10T23:03:04.4701296-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="180b8db6-b447-4c9b-97fb-637700e59613" />
+    <UnitTestResult executionId="422c3114-c19a-4b7e-ac68-8fb9d0a9d091" testId="7bc10bc7-7e61-53a5-60b2-0199b41b280d" testName="CP07_PartialName_ReturnsMatchingProducts" computerName="XJOSCARX" duration="00:00:01.7561710" startTime="2026-12-10T23:03:06.1258661-03:00" endTime="2026-12-10T23:03:07.8820369-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="422c3114-c19a-4b7e-ac68-8fb9d0a9d091" />
+    <UnitTestResult executionId="39a00e49-1cbf-4136-afa7-8bda4da80cba" testId="1061e637-0cfb-78ee-3772-46c49fdda315" testName="CP12_NameOverMaximum_LeavesOriginalData" computerName="XJOSCARX" duration="00:00:02.5122250" startTime="2026-12-10T23:03:16.4661868-03:00" endTime="2026-12-10T23:03:18.9784118-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="39a00e49-1cbf-4136-afa7-8bda4da80cba" />
+    <UnitTestResult executionId="8fffb85a-8466-4ec5-b51b-44fa5ae11c97" testId="0f042390-0b89-7edd-ac5e-4e3f9b4327c8" testName="CP08_UnknownProduct_ShowsNoMatches" computerName="XJOSCARX" duration="00:00:02.1980369" startTime="2026-12-10T23:03:07.8820790-03:00" endTime="2026-12-10T23:03:10.0801158-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8fffb85a-8466-4ec5-b51b-44fa5ae11c97" />
+    <UnitTestResult executionId="be68b69e-8f5b-4e3b-9d11-0fc6d51eee1a" testId="8e85e1db-c2e2-661b-1879-844e5a006f89" testName="CP11_EmptyName_LeavesOriginalData" computerName="XJOSCARX" duration="00:00:01.9729390" startTime="2026-12-10T23:03:14.4932061-03:00" endTime="2026-12-10T23:03:16.4661450-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="be68b69e-8f5b-4e3b-9d11-0fc6d51eee1a" />
+    <UnitTestResult executionId="4d44ef2e-3292-4222-b15e-74f13a374227" testId="0386bd9c-9196-3628-edca-397ad65da11b" testName="CP01_ValidCredentials_OpenProductList" computerName="XJOSCARX" duration="00:00:01.5757310" startTime="2026-12-10T23:03:01.2767938-03:00" endTime="2026-12-10T23:03:02.8525243-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4d44ef2e-3292-4222-b15e-74f13a374227" />
+    <UnitTestResult executionId="58c37b34-f16e-46ba-abce-4ce408dbc03b" testId="c672c62f-637f-75d5-61db-8361a966ed1b" testName="CP10_ValidChanges_AreSaved" computerName="XJOSCARX" duration="00:00:02.6917320" startTime="2026-12-10T23:03:11.8014055-03:00" endTime="2026-12-10T23:03:14.4931367-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="58c37b34-f16e-46ba-abce-4ce408dbc03b" />
+    <UnitTestResult executionId="2525085f-62ae-491f-88c6-eeabffa7560e" testId="901f191f-9155-9c8b-ce51-664c90fc6323" testName="CP13_ConfirmedDeletion_RemovesOnlySelectedProduct" computerName="XJOSCARX" duration="00:00:01.9745670" startTime="2026-12-10T23:02:55.7500130-03:00" endTime="2026-12-10T23:02:57.7245798-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2525085f-62ae-491f-88c6-eeabffa7560e" />
+    <UnitTestResult executionId="f1a4b632-13c2-4d29-a034-511553a4e075" testId="cfe77132-e1b1-747e-1f1e-9cdb4e85d43f" testName="CP15_DeleteLastProduct_ShowsEmptyList" computerName="XJOSCARX" duration="00:00:01.7364660" startTime="2026-12-10T23:02:59.5400562-03:00" endTime="2026-12-10T23:03:01.2765221-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f1a4b632-13c2-4d29-a034-511553a4e075" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="CP01_ValidCredentials_OpenProductList" storage="c:\users\josca\documents\codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\productmanagement\tests\productmanagement.tests\bin\debug\net8.0\productmanagement.tests.dll" id="0386bd9c-9196-3628-edca-397ad65da11b">
+      <Execution id="4d44ef2e-3292-4222-b15e-74f13a374227" />
+      <TestMethod codeBase="C:\Users\josca\Documents\Codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\ProductManagement\tests\ProductManagement.Tests\bin\Debug\net8.0\ProductManagement.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="ProductManagement.Tests.Tests.LoginTests" name="CP01_ValidCredentials_OpenProductList" />
+    </UnitTest>
+    <UnitTest name="CP11_EmptyName_LeavesOriginalData" storage="c:\users\josca\documents\codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\productmanagement\tests\productmanagement.tests\bin\debug\net8.0\productmanagement.tests.dll" id="8e85e1db-c2e2-661b-1879-844e5a006f89">
+      <Execution id="be68b69e-8f5b-4e3b-9d11-0fc6d51eee1a" />
+      <TestMethod codeBase="C:\Users\josca\Documents\Codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\ProductManagement\tests\ProductManagement.Tests\bin\Debug\net8.0\ProductManagement.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="ProductManagement.Tests.Tests.UpdateProductTests" name="CP11_EmptyName_LeavesOriginalData" />
+    </UnitTest>
+    <UnitTest name="CP02_InvalidCredentials_KeepListProtected" storage="c:\users\josca\documents\codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\productmanagement\tests\productmanagement.tests\bin\debug\net8.0\productmanagement.tests.dll" id="4fd76cda-3ce4-f411-5420-55351cbc1634">
+      <Execution id="180b8db6-b447-4c9b-97fb-637700e59613" />
+      <TestMethod codeBase="C:\Users\josca\Documents\Codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\ProductManagement\tests\ProductManagement.Tests\bin\Debug\net8.0\ProductManagement.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="ProductManagement.Tests.Tests.LoginTests" name="CP02_InvalidCredentials_KeepListProtected" />
+    </UnitTest>
+    <UnitTest name="CP04_ValidProduct_IsSaved" storage="c:\users\josca\documents\codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\productmanagement\tests\productmanagement.tests\bin\debug\net8.0\productmanagement.tests.dll" id="a9c04269-6b56-13bb-95e8-00b6daf5b885">
+      <Execution id="2cd6f206-f2bc-4371-bb7e-762dfe84b9a7" />
+      <TestMethod codeBase="C:\Users\josca\Documents\Codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\ProductManagement\tests\ProductManagement.Tests\bin\Debug\net8.0\ProductManagement.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="ProductManagement.Tests.Tests.CreateProductTests" name="CP04_ValidProduct_IsSaved" />
+    </UnitTest>
+    <UnitTest name="CP15_DeleteLastProduct_ShowsEmptyList" storage="c:\users\josca\documents\codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\productmanagement\tests\productmanagement.tests\bin\debug\net8.0\productmanagement.tests.dll" id="cfe77132-e1b1-747e-1f1e-9cdb4e85d43f">
+      <Execution id="f1a4b632-13c2-4d29-a034-511553a4e075" />
+      <TestMethod codeBase="C:\Users\josca\Documents\Codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\ProductManagement\tests\ProductManagement.Tests\bin\Debug\net8.0\ProductManagement.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="ProductManagement.Tests.Tests.DeleteProductTests" name="CP15_DeleteLastProduct_ShowsEmptyList" />
+    </UnitTest>
+    <UnitTest name="CP10_ValidChanges_AreSaved" storage="c:\users\josca\documents\codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\productmanagement\tests\productmanagement.tests\bin\debug\net8.0\productmanagement.tests.dll" id="c672c62f-637f-75d5-61db-8361a966ed1b">
+      <Execution id="58c37b34-f16e-46ba-abce-4ce408dbc03b" />
+      <TestMethod codeBase="C:\Users\josca\Documents\Codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\ProductManagement\tests\ProductManagement.Tests\bin\Debug\net8.0\ProductManagement.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="ProductManagement.Tests.Tests.UpdateProductTests" name="CP10_ValidChanges_AreSaved" />
+    </UnitTest>
+    <UnitTest name="CP03_MaximumPasswordLength_AllowsLogin" storage="c:\users\josca\documents\codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\productmanagement\tests\productmanagement.tests\bin\debug\net8.0\productmanagement.tests.dll" id="0a702172-32c5-72a9-5cc8-8849e728471f">
+      <Execution id="9ee0cc66-0591-4590-a6a9-943bdf164898" />
+      <TestMethod codeBase="C:\Users\josca\Documents\Codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\ProductManagement\tests\ProductManagement.Tests\bin\Debug\net8.0\ProductManagement.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="ProductManagement.Tests.Tests.LoginTests" name="CP03_MaximumPasswordLength_AllowsLogin" />
+    </UnitTest>
+    <UnitTest name="CP06_MaximumNameLength_IsAccepted" storage="c:\users\josca\documents\codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\productmanagement\tests\productmanagement.tests\bin\debug\net8.0\productmanagement.tests.dll" id="c67f4794-366e-500c-5ccb-d24b723478fe">
+      <Execution id="9f56dd68-d634-4eb3-826f-6230b107ce0e" />
+      <TestMethod codeBase="C:\Users\josca\Documents\Codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\ProductManagement\tests\ProductManagement.Tests\bin\Debug\net8.0\ProductManagement.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="ProductManagement.Tests.Tests.CreateProductTests" name="CP06_MaximumNameLength_IsAccepted" />
+    </UnitTest>
+    <UnitTest name="CP13_ConfirmedDeletion_RemovesOnlySelectedProduct" storage="c:\users\josca\documents\codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\productmanagement\tests\productmanagement.tests\bin\debug\net8.0\productmanagement.tests.dll" id="901f191f-9155-9c8b-ce51-664c90fc6323">
+      <Execution id="2525085f-62ae-491f-88c6-eeabffa7560e" />
+      <TestMethod codeBase="C:\Users\josca\Documents\Codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\ProductManagement\tests\ProductManagement.Tests\bin\Debug\net8.0\ProductManagement.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="ProductManagement.Tests.Tests.DeleteProductTests" name="CP13_ConfirmedDeletion_RemovesOnlySelectedProduct" />
+    </UnitTest>
+    <UnitTest name="CP14_CancelledDeletion_PreservesProduct" storage="c:\users\josca\documents\codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\productmanagement\tests\productmanagement.tests\bin\debug\net8.0\productmanagement.tests.dll" id="0464efbe-e48f-89f0-bdc4-2031237a5d43">
+      <Execution id="8fa304e9-8d61-42bb-9555-670c61ce8e80" />
+      <TestMethod codeBase="C:\Users\josca\Documents\Codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\ProductManagement\tests\ProductManagement.Tests\bin\Debug\net8.0\ProductManagement.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="ProductManagement.Tests.Tests.DeleteProductTests" name="CP14_CancelledDeletion_PreservesProduct" />
+    </UnitTest>
+    <UnitTest name="CP07_PartialName_ReturnsMatchingProducts" storage="c:\users\josca\documents\codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\productmanagement\tests\productmanagement.tests\bin\debug\net8.0\productmanagement.tests.dll" id="7bc10bc7-7e61-53a5-60b2-0199b41b280d">
+      <Execution id="422c3114-c19a-4b7e-ac68-8fb9d0a9d091" />
+      <TestMethod codeBase="C:\Users\josca\Documents\Codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\ProductManagement\tests\ProductManagement.Tests\bin\Debug\net8.0\ProductManagement.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="ProductManagement.Tests.Tests.ReadProductTests" name="CP07_PartialName_ReturnsMatchingProducts" />
+    </UnitTest>
+    <UnitTest name="CP05_NegativePrice_IsRejected" storage="c:\users\josca\documents\codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\productmanagement\tests\productmanagement.tests\bin\debug\net8.0\productmanagement.tests.dll" id="f19794ca-2904-f6a2-51d1-8201f24e6ba1">
+      <Execution id="a7064f5d-eb60-4fe7-ac7b-b6a0d297e064" />
+      <TestMethod codeBase="C:\Users\josca\Documents\Codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\ProductManagement\tests\ProductManagement.Tests\bin\Debug\net8.0\ProductManagement.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="ProductManagement.Tests.Tests.CreateProductTests" name="CP05_NegativePrice_IsRejected" />
+    </UnitTest>
+    <UnitTest name="CP12_NameOverMaximum_LeavesOriginalData" storage="c:\users\josca\documents\codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\productmanagement\tests\productmanagement.tests\bin\debug\net8.0\productmanagement.tests.dll" id="1061e637-0cfb-78ee-3772-46c49fdda315">
+      <Execution id="39a00e49-1cbf-4136-afa7-8bda4da80cba" />
+      <TestMethod codeBase="C:\Users\josca\Documents\Codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\ProductManagement\tests\ProductManagement.Tests\bin\Debug\net8.0\ProductManagement.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="ProductManagement.Tests.Tests.UpdateProductTests" name="CP12_NameOverMaximum_LeavesOriginalData" />
+    </UnitTest>
+    <UnitTest name="CP09_EmptyDataset_ShowsEmptyList" storage="c:\users\josca\documents\codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\productmanagement\tests\productmanagement.tests\bin\debug\net8.0\productmanagement.tests.dll" id="84635167-0f56-c13f-8d4d-606933dc39e2">
+      <Execution id="1cbdf93a-45c4-4bda-88bb-9f76136bc722" />
+      <TestMethod codeBase="C:\Users\josca\Documents\Codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\ProductManagement\tests\ProductManagement.Tests\bin\Debug\net8.0\ProductManagement.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="ProductManagement.Tests.Tests.ReadProductTests" name="CP09_EmptyDataset_ShowsEmptyList" />
+    </UnitTest>
+    <UnitTest name="CP08_UnknownProduct_ShowsNoMatches" storage="c:\users\josca\documents\codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\productmanagement\tests\productmanagement.tests\bin\debug\net8.0\productmanagement.tests.dll" id="0f042390-0b89-7edd-ac5e-4e3f9b4327c8">
+      <Execution id="8fffb85a-8466-4ec5-b51b-44fa5ae11c97" />
+      <TestMethod codeBase="C:\Users\josca\Documents\Codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\ProductManagement\tests\ProductManagement.Tests\bin\Debug\net8.0\ProductManagement.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="ProductManagement.Tests.Tests.ReadProductTests" name="CP08_UnknownProduct_ShowsNoMatches" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="c67f4794-366e-500c-5ccb-d24b723478fe" executionId="9f56dd68-d634-4eb3-826f-6230b107ce0e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0a702172-32c5-72a9-5cc8-8849e728471f" executionId="9ee0cc66-0591-4590-a6a9-943bdf164898" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="84635167-0f56-c13f-8d4d-606933dc39e2" executionId="1cbdf93a-45c4-4bda-88bb-9f76136bc722" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f19794ca-2904-f6a2-51d1-8201f24e6ba1" executionId="a7064f5d-eb60-4fe7-ac7b-b6a0d297e064" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a9c04269-6b56-13bb-95e8-00b6daf5b885" executionId="2cd6f206-f2bc-4371-bb7e-762dfe84b9a7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0464efbe-e48f-89f0-bdc4-2031237a5d43" executionId="8fa304e9-8d61-42bb-9555-670c61ce8e80" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4fd76cda-3ce4-f411-5420-55351cbc1634" executionId="180b8db6-b447-4c9b-97fb-637700e59613" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7bc10bc7-7e61-53a5-60b2-0199b41b280d" executionId="422c3114-c19a-4b7e-ac68-8fb9d0a9d091" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1061e637-0cfb-78ee-3772-46c49fdda315" executionId="39a00e49-1cbf-4136-afa7-8bda4da80cba" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0f042390-0b89-7edd-ac5e-4e3f9b4327c8" executionId="8fffb85a-8466-4ec5-b51b-44fa5ae11c97" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8e85e1db-c2e2-661b-1879-844e5a006f89" executionId="be68b69e-8f5b-4e3b-9d11-0fc6d51eee1a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0386bd9c-9196-3628-edca-397ad65da11b" executionId="4d44ef2e-3292-4222-b15e-74f13a374227" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c672c62f-637f-75d5-61db-8361a966ed1b" executionId="58c37b34-f16e-46ba-abce-4ce408dbc03b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="901f191f-9155-9c8b-ce51-664c90fc6323" executionId="2525085f-62ae-491f-88c6-eeabffa7560e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cfe77132-e1b1-747e-1f1e-9cdb4e85d43f" executionId="f1a4b632-13c2-4d29-a034-511553a4e075" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="15" executed="15" passed="15" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 5.0.0.0: Test execution started&#xD;
+Running all tests in C:\Users\josca\Documents\Codex\2026-12-02\files-pasted-by-the-user-desarrollo\outputs\ProductManagement\tests\ProductManagement.Tests\bin\Debug\net8.0\ProductManagement.Tests.dll&#xD;
+   NUnit3TestExecutor discovered 15 of 15 NUnit test cases using Current Discovery mode, Non-Explicit run&#xD;
+NUnit Adapter 5.0.0.0: Test execution complete&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

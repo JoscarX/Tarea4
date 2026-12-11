@@ -4,13 +4,9 @@ namespace ProductManagement.Web.Services.Interfaces;
 
 public interface IProductService
 {
-    IReadOnlyList<Product> GetAll(string? search);
-
-    Product? GetById(int id);
-
-    Product Create(Product product);
-
-    bool Update(int id, Product product);
-
-    bool Delete(int id);
+    Task<IReadOnlyList<Product>> GetAllAsync(string? search);
+    Task<Product?> GetByIdAsync(int id);
+    Task CreateAsync(Product product);
+    Task<bool> UpdateAsync(int id, Product product);
+    Task<bool> DeleteAsync(int id);
 }

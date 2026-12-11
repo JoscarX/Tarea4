@@ -2,11 +2,6 @@ namespace ProductManagement.Tests.Configuration;
 
 internal static class TestSettings
 {
-    public static Uri? ExternalBaseUrl { get; } =
-        Environment.GetEnvironmentVariable("PRODUCT_MANAGEMENT_BASE_URL") is { Length: > 0 } url
-            ? new Uri(url, UriKind.Absolute)
-            : null;
-
     public static Uri BaseUrl { get; set; } = null!;
 
     public static bool Headless { get; } =
@@ -16,7 +11,7 @@ internal static class TestSettings
 
     public static string SolutionDirectory { get; } = FindSolutionDirectory();
 
-    public static string ResultsDirectory { get; } = Path.Combine(SolutionDirectory, "TestResults");
+    public static string ResultsDirectory { get; } = Path.Combine(SolutionDirectory, "TestResults", "v2.0.0");
 
     private static string FindSolutionDirectory()
     {
