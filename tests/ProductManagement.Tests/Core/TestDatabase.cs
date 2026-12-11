@@ -54,6 +54,15 @@ internal sealed class TestDatabase(string connectionString)
             await database.SaveChangesAsync();
         }
 
+        if (dataset == "LowStock")
+        {
+            database.Products.Local.Single(product => product.Id == 1).Stock = 2;
+            database.Products.Local.Single(product => product.Id == 2).Stock = 5;
+            database.Products.Local.Single(product => product.Id == 3).Stock = 6;
+            database.Products.Local.Single(product => product.Id == 4).Stock = 0;
+            await database.SaveChangesAsync();
+        }
+
         await transaction.CommitAsync();
     }
 
