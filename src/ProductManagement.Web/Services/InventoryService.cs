@@ -17,6 +17,16 @@ public class InventoryService(InventoryDbContext database, TimeProvider time, IL
         return await RegisterAsync(input, MovementType.Entry, input.SupplierId, null);
     }
 
+    public Task<InventoryResult> RegisterExitAsync(InventoryExitViewModel input)
+    {
+        if (string.IsNullOrWhiteSpace(input.Reason))
+        {
+            return Task.FromResult(new InventoryResult(null, nameof(input.Reason), "El motivo es obligatorio."));
+        }
+
+        return RegisterAsync(input, MovementType.Exit, null, input.Reason);
+    }
+
     private async Task<InventoryResult> RegisterAsync(
         MovementViewModel input, MovementType type, int? supplierId, string? reason)
     {
