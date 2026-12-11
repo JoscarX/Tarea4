@@ -43,6 +43,7 @@ public static class ProductManagementApplication
         builder.Services.AddScoped<CategoryService>();
         builder.Services.AddScoped<SupplierService>();
         builder.Services.AddScoped<InventoryService>();
+        builder.Services.AddScoped<DashboardService>();
         builder.Services.AddSingleton(TimeProvider.System);
 
         var app = builder.Build();

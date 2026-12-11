@@ -7,26 +7,43 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
 </head>
 <body class="bg-light">
-    <header class="navbar navbar-dark bg-dark">
+    <header class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
             <a class="navbar-brand fw-semibold" asp-controller="Product" asp-action="Index">ProductManagement</a>
             @if (User.Identity?.IsAuthenticated == true)
             {
-                <a class="nav-link text-white" asp-controller="Categories" asp-action="Index">Categorías</a>
-                <a class="nav-link text-white" asp-controller="Suppliers" asp-action="Index">Proveedores</a>
-                <a class="nav-link text-white" asp-controller="Inventory" asp-action="Entry">Entradas</a>
-                <a class="nav-link text-white" asp-controller="Inventory" asp-action="Exit">Salidas</a>
-                <a class="nav-link text-white" asp-controller="Inventory" asp-action="History">Historial</a>
-                <a class="nav-link text-white" asp-controller="Inventory" asp-action="LowStock">Alertas de stock</a>
-                <form asp-controller="Auth" asp-action="Logout" method="post">
-                    <button class="btn btn-sm btn-outline-light" id="btn-logout" type="submit">Cerrar sesión</button>
-                </form>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#app-nav"
+                        aria-controls="app-nav" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <nav id="app-nav" class="collapse navbar-collapse gap-2" aria-label="Menú principal">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Product" asp-action="Index">Productos</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Categories" asp-action="Index">Categorías</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Suppliers" asp-action="Index">Proveedores</a></li>
+                        <li class="nav-item dropdown">
+                            <button class="nav-link dropdown-toggle" id="inventory-menu" type="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">Inventario</button>
+                            <ul class="dropdown-menu" aria-labelledby="inventory-menu">
+                                <li><a class="dropdown-item" asp-controller="Inventory" asp-action="Entry">Entradas</a></li>
+                                <li><a class="dropdown-item" asp-controller="Inventory" asp-action="Exit">Salidas</a></li>
+                                <li><a class="dropdown-item" asp-controller="Inventory" asp-action="History">Historial</a></li>
+                                <li><a class="dropdown-item" asp-controller="Inventory" asp-action="LowStock">Alertas de stock</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <form asp-controller="Auth" asp-action="Logout" method="post" class="mt-2 mt-lg-0">
+                        <button class="btn btn-sm btn-outline-light" id="btn-logout" type="submit">Cerrar sesión</button>
+                    </form>
+                </nav>
             }
         </div>
     </header>
     <main class="container py-4 py-md-5">
         @RenderBody()
     </main>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

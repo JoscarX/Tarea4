@@ -1,0 +1,59 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var metrics = new (string Id, string Label, long Value)[]
+    {
+        ("total-products", "Productos activos", Model.TotalProducts),
+        ("total-units", "Unidades disponibles", Model.TotalUnits),
+        ("total-categories", "Categorías", Model.TotalCategories),
+        ("total-suppliers", "Proveedores", Model.TotalSuppliers),
+        ("low-stock", "Productos con bajo stock", Model.LowStock),
+        ("out-of-stock", "Productos agotados", Model.OutOfStock)
+    };
+}
+
+<h1 id="dashboard-title" class="h2 mb-4">Dashboard de inventario</h1>
+
+<div class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3 mb-4">
+    @foreach (var metric in metrics)
+    {
+        <div class="col">
+            <div class="card card-body h-100 shadow-sm">
+                <span class="text-muted small">@metric.Label</span>
+                <strong id="dashboard-@metric.Id" class="fs-3">@metric.Value</strong>
+            </div>
+        </div>
+    }
+</div>
+
+<section class="card card-body mb-4 shadow-sm" aria-labelledby="inventory-chart-title">
+    <h2 id="inventory-chart-title" class="h5">Unidades por tipo de movimiento</h2>
+    <p class="text-muted small mb-3">Entradas: <span id="chart-units-in">@Model.Entries</span> · Salidas: <span id="chart-units-out">@Model.Exits</span></p>
+    @if (Model.Entries != 0 || Model.Exits != 0)
+    {
+        <div style="height: 230px">
+            <canvas id="inventory-chart" data-entries="@Model.Entries" data-exits="@Model.Exits"
+                    aria-label="Gráfico de unidades de entrada y salida" role="img"></canvas>
+        </div>
+    }
+    else
+    {
+        <p id="dashboard-chart-empty" class="mb-0">No hay movimientos para graficar.</p>
+    }
+</section>
+
+<section aria-labelledby="recent-title">
+    <div class="d-flex justify-content-between flex-wrap align-items-center gap-2 mb-3">
+        <h2 id="recent-title" class="h5 mb-0">Movimientos recientes</h2>
+        <a asp-controller="Inventory" asp-action="History">Ver historial</a>
+    </div>
+    <partial name="/Views/Inventory/_MovementTable.cshtml" model="Model.RecentMovements" />
+</section>
+
+@section Scripts {
+    @if (Model.Entries != 0 || Model.Exits != 0)
+    {
+        <script src="~/lib/chartjs/chart.umd.min.js"></script>
+        <script src="~/js/dashboard.js"></script>
+    }
+}
