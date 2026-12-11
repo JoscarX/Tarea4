@@ -35,4 +35,16 @@ public class SupplierService(InventoryDbContext database)
             return false;
         }
     }
+
+    public async Task<IReadOnlyList<Supplier>> GetAllAsync(string? search)
+    {
+        var query = database.Suppliers.AsNoTracking();
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            query = query.Where(supplier => supplier.Name.Contains(search));
+        }
+
+        return await query.OrderBy(supplier => supplier.Name).ToListAsync();
+    }
 }
