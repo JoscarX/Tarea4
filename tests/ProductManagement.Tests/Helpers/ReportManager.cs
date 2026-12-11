@@ -21,7 +21,7 @@ internal static class ReportManager
         Directory.CreateDirectory(TestSettings.ResultsDirectory);
 
         var spark = new ExtentSparkReporter(Path.Combine(TestSettings.ResultsDirectory, "Report.html"));
-        spark.Config.DocumentTitle = "ProductManagement | Resultados de Selenium";
+        spark.Config.DocumentTitle = "ProductManagement | Resultados de pruebas";
         spark.Config.ReportName = "ProductManagement";
 
         _report = new ExtentReports();

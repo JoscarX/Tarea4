@@ -18,6 +18,8 @@ public abstract class BaseTest
 
 
 
+    protected virtual bool UseBrowser => true;
+
     [SetUp]
     public async Task SetUpScenario()
     {
@@ -29,7 +31,10 @@ public abstract class BaseTest
         var dataset = TestContext.CurrentContext.Test.Properties.Get("Dataset") as string ?? "Seeded";
         await TestLifecycle.Database.ResetAsync(dataset);
 
-        _driver = DriverFactory.Create();
+        if (UseBrowser)
+        {
+            _driver = DriverFactory.Create();
+        }
     }
 
     [TearDown]
