@@ -19,7 +19,7 @@ else
                     var entry = movement.MovementType == MovementType.Entry;
                     <tr data-testid="movement-row-@movement.MovementId">
                         <th scope="row" data-testid="movement-product">@movement.Product.Name</th>
-                        <td><span data-testid="movement-type" class="badge @(entry ? "text-bg-success" : "text-bg-secondary")">@(entry ? "Entrada" : "Salida")</span></td>
+                        <td><span data-testid="movement-type" class="badge @(entry ? "bg-success text-white" : "bg-secondary text-white")">@(entry ? "Entrada" : "Salida")</span></td>
                         <td data-testid="movement-quantity" class="text-end">@movement.Quantity</td>
                         <td data-testid="movement-date">@movement.MovementDate.UtcDateTime.ToString("yyyy-MM-dd HH:mm")</td>
                         <td data-testid="movement-detail">@(entry ? movement.Supplier?.Name : movement.Reason)</td>
