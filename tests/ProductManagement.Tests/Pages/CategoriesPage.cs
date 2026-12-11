@@ -15,4 +15,32 @@ internal sealed class CategoriesPage(IWebDriver driver) : BrowserPage(driver)
         Fill("category-description", description);
         Visible(By.Id("category-save-button")).Click();
     }
+
+    public string Empty => Visible(By.Id("catalog-empty")).Text;
+
+    public void OpenList()
+    {
+        OpenPath("/Categories");
+        Visible(By.Id("categories-title"));
+    }
+
+    public void Search(string term)
+    {
+        Fill("catalog-search", term);
+        SubmitListingAction("catalog-search-button");
+    }
+
+    public void ClearSearch() => SubmitListingAction("catalog-clear");
+
+    public string[] Names() => Driver.FindElements(By.CssSelector("[data-testid='catalog-name']"))
+        .Select(element => element.Text).ToArray();
+
+    private void SubmitListingAction(string id)
+    {
+        var locator = By.Id("categories-title");
+        var original = Visible(locator);
+        Visible(By.Id(id)).Click();
+        WaitUntil(browser => browser.FindElements(locator)
+            .Any(title => title.Displayed && !title.Equals(original)));
+    }
 }

@@ -1,0 +1,34 @@
+@model IReadOnlyList<ProductManagement.Web.Models.Category>
+@{
+    ViewData["Title"] = "Categorías";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <h1 id="categories-title" class="h2 m-0">Categorías</h1>
+    <a class="btn btn-primary" asp-action="Create">Nueva categoría</a>
+</div>
+
+<partial name="_CatalogNotice" />
+<partial name="_CatalogSearch" />
+
+@if (Model.Count == 0)
+{
+    <div id="catalog-empty" class="alert alert-info" role="status">No se encontraron categorías.</div>
+}
+else
+{
+    <div class="table-responsive bg-white border rounded shadow-sm">
+        <table class="table align-middle mb-0">
+            <thead class="table-light"><tr><th scope="col">Nombre</th><th scope="col">Descripción</th></tr></thead>
+            <tbody>
+                @foreach (var category in Model)
+                {
+                    <tr data-testid="category-row-@category.CategoryId">
+                        <th scope="row" data-testid="catalog-name">@category.Name</th>
+                        <td>@(category.Description ?? "—")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
